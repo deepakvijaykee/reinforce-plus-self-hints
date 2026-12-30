@@ -257,7 +257,7 @@ This table is a design map rather than an impossibility theorem. By Section 2, t
 Theory predicts that cheap credit estimators will struggle. How far below an interventional oracle do they actually sit on real GSM8K rollouts? First, we computed the maximum Pearson correlation *any* prefix value predictor can achieve with a single held-out binary outcome $r \sim \mathrm{Bernoulli}(V(x, y_{\lt t}))$. Even an exact oracle $V$ cannot correlate 1.0 with binary coin flips. Letting $\bar V = \mathbb E[V]$, its exact upper bound is
 
 $$
-\rho_{\max} = \operatorname{corr}(V, r) = \sqrt{\frac{\mathrm{Var}[V]}{\bar V(1 - \bar V)}}.
+\rho_{\max} = \mathrm{corr}(V, r) = \sqrt{\frac{\mathrm{Var}[V]}{\bar V(1 - \bar V)}}.
 $$
 
 With $C$ independent continuations per prefix, an unbiased plug-in estimates $\mathrm{Var}[V]$ from the sample variance of $\widehat V$ across prefixes as
@@ -266,7 +266,7 @@ $$
 \widehat{\mathrm{Var}}[V] = \mathrm{Var}[\widehat V] - \frac{\mathbb E[\widehat V(1 - \widehat V)]}{C - 1}.
 $$
 
-Across 80 GSM8K prompts with $C = 14$, our logged curve used the slightly optimistic denominator `C` instead of `C - 1`, subtracting 13/14 of the binomial noise. That ceiling rose from 0.546 at the prompt start ($f = 0$, reflecting prompt difficulty already captured by group baselines) to 0.747, 0.804, and 0.912 across the three interior prefix quarters. At 80 prompts, individual point estimates are noisy: empirical $\operatorname{corr}(\widehat V, r)$ read 0.439 at $f = 0$ and slightly overshot its own ceiling at $f = 0.75$ (0.920 vs. 0.912). The reliable finding is the sharp within-trajectory rise from mid-rollout onward, with a pooled mid-rollout ceiling near 0.79.
+Across 80 GSM8K prompts with $C = 14$, our logged curve used the slightly optimistic denominator `C` instead of `C - 1`, subtracting 13/14 of the binomial noise. That ceiling rose from 0.546 at the prompt start ($f = 0$, reflecting prompt difficulty already captured by group baselines) to 0.747, 0.804, and 0.912 across the three interior prefix quarters. At 80 prompts, individual point estimates are noisy: empirical $\mathrm{corr}(\widehat V, r)$ read 0.439 at $f = 0$ and slightly overshot its own ceiling at $f = 0.75$ (0.920 vs. 0.912). The reliable finding is the sharp within-trajectory rise from mid-rollout onward, with a pooled mid-rollout ceiling near 0.79.
 
 Against that interventional ceiling, we screened frozen value probes, zero-training signals, structural composition models, and two classical Deep-RL credit mechanisms on Qwen2.5-1.5B / GSM8K:
 
